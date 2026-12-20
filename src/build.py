@@ -1,0 +1,8 @@
+a=open('a_head.html').read();b=open('b_body.html').read()
+b=b.replace('margin-left:var(--ox)','margin-left:var(--oxz)').replace('.tabs{position:fixed;left:var(--ox);','.tabs{position:fixed;left:var(--oxz);').replace('.stage{position:absolute;top:0;left:0;width:800px;','.stage{position:absolute;top:0;left:var(--oxz);width:800px;')
+c=open('c_core.js').read().replace('/*CHARTS*/',open('charts.json').read())
+d=open('d_art.js').read().replace("buddy:[430,fy+250]","buddy:[170,fy+250]")
+g=open('g_cat2.js').read()+open('h_vintage.js').read()
+e=open('e_game.js').read().replace("function frame(now){requestAnimationFrame(frame);","function frame(now){requestAnimationFrame(frame);if(PAGES.has(mode)){lastT=now/1000;return;}")
+f=open('f_ui.js').read()
+open('../index.html','w').write(a+b+c+d+g+e+f)

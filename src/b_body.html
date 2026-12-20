@@ -1,0 +1,238 @@
+<style>
+.stage{position:absolute;top:0;left:0;width:800px;height:var(--sh);zoom:var(--k)}
+.page .stage{position:relative;height:auto;min-height:var(--sh);margin-left:var(--ox)}
+.abs{position:absolute}
+#prof{left:22px;top:22px;width:150px;height:150px}
+#prof img{position:absolute;inset:0;width:100%;height:100%}
+#prof .lv{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);background:var(--btn);color:#fff;border:3px solid #fff;border-radius:16px;padding:0 12px;font-size:24px}
+#tops{right:20px;top:40px;display:flex;gap:30px;align-items:center}
+#gear{width:84px;height:84px;border-radius:50%;border:4px solid #8a6a5c;display:grid;place-items:center}
+#gear svg{width:60%}
+#rec{left:250px;top:180px;width:300px;height:300px}
+#disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#3a2c28 0 30%,#4a3732 31% 33%,#3a2c28 34% 52%,#4a3732 53% 55%,#3a2c28 56% 100%);border:10px solid #8b6c60;box-shadow:0 6px 0 rgba(0,0,0,.15);animation:spin 6s linear infinite;display:grid;place-items:center}
+#disc .lbl{width:46%;height:46%;border-radius:50%;display:grid;place-items:center;border:5px solid #fff3e6}
+#disc .lbl svg{width:62%;height:62%}
+@keyframes spin{to{transform:rotate(360deg)}}
+#diffP{left:310px;top:446px;width:180px;height:56px;border-radius:12px;background:#bfe3ff;border:3px solid #6b9ac0;color:#2f5d85;font-size:32px;display:grid;place-items:center;z-index:2}
+#rew{left:498px;top:452px;height:46px;display:flex;align-items:center;gap:6px;background:#fffaf3;border:3px solid #c9a98f;border-radius:10px;padding:0 12px;font-size:28px}
+#rew img{width:30px;height:30px}
+#songT{left:0;right:0;top:520px;text-align:center;font-size:60px;color:#6b4a3e}
+#songS{left:0;right:0;top:600px;display:flex;justify-content:center;gap:4px}
+#songS svg{width:46px;height:46px}
+.lcol{left:24px;top:230px;display:flex;flex-direction:column;gap:46px}
+.rcol{right:24px;top:230px;display:flex;flex-direction:column;gap:46px}
+.lbl2{position:absolute;bottom:-34px;left:50%;transform:translateX(-50%);font-size:22px;white-space:nowrap;color:var(--ink)}
+#bubble{font-size:26px;background:#fffaf3;border:2px solid #d7c2b4;border-radius:18px;padding:6px 16px;opacity:.85;white-space:nowrap}
+#tray{left:200px;width:400px;height:150px;border-radius:30px;background:rgba(107,74,62,.6);display:flex;justify-content:space-around;align-items:center}
+.boost{width:104px;height:104px;border-radius:20px;background:#fff4e6;border:4px solid #e9d3c1;position:relative;display:grid;place-items:center;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.boost svg{width:72%;height:72%}
+.boost.on{background:var(--green);border-color:#6fc06a}
+.boost .tag{position:absolute;top:-20px;right:-20px;width:46px;height:46px;border-radius:50%;background:var(--green);border:3px solid #fff;display:grid;place-items:center;color:#fff;font-size:34px}
+.boost.on .tag{background:#5cb85c}
+.boost .cost{position:absolute;bottom:-34px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:2px;font-size:24px;color:#fff;white-space:nowrap}
+.boost .cost img{width:26px}
+#hint{left:0;right:0;text-align:center;font-size:56px;line-height:1.1;color:#6b4a3e;letter-spacing:.06em}
+#hint small{display:block;font-size:46px;letter-spacing:.04em}
+</style>
+<div id="homeUI" class="layer"><div class="stage">
+  <button id="prof" class="abs" aria-label="My cats"><img id="profImg" alt=""><span class="lv" id="profLv">Lv 1</span></button>
+  <div id="tops" class="abs">
+    <div class="pill"><img class="ico" data-ico="star" alt=""><span id="nStar">0</span></div>
+    <div class="pill"><img class="ico" data-ico="fish" alt=""><span id="nFish">0</span></div>
+    <div class="pill"><img class="ico" data-ico="coin" alt=""><span id="nCoin">0</span></div>
+    <button id="gear" aria-label="Settings"><svg viewBox="0 0 64 64"><path d="M28 4h8l2 8 6 3 7-4 6 6-4 7 3 6 8 2v8l-8 2-3 6 4 7-6 6-7-4-6 3-2 8h-8l-2-8-6-3-7 4-6-6 4-7-3-6-8-2v-8l8-2 3-6-4-7 6-6 7 4 6-3z" fill="none" stroke="#8a6a5c" stroke-width="5" stroke-linejoin="round"/><circle cx="32" cy="32" r="9" fill="none" stroke="#8a6a5c" stroke-width="5"/></svg></button>
+  </div>
+  <button id="rec" class="abs" aria-label="Choose a song"><div id="disc"><div class="lbl" id="discLbl"></div></div></button>
+  <button id="diffP" class="abs" aria-label="Change difficulty">Medium</button>
+  <div id="rew" class="abs"></div>
+  <div id="songT" class="abs"></div>
+  <div id="songS" class="abs"></div>
+  <div class="lcol abs">
+    <button class="rbtn" id="bHouse" aria-label="Room"><svg viewBox="0 0 64 64"><path d="M8 30 L32 10 L56 30 V56 H8Z" fill="#fff4e6" stroke="#fff4e6" stroke-width="4" stroke-linejoin="round"/><rect x="26" y="38" width="12" height="18" rx="5" fill="#7d5d50"/></svg><div class="bar"><i id="houseBar" style="width:0"></i></div><span class="lbl2" id="houseN">0/20</span></button>
+    <button class="rbtn" id="bTheme" aria-label="Themes"><svg viewBox="0 0 64 64"><path d="M32 6C16 6 6 18 6 32s10 26 24 26c5 0 6-4 4-7s0-7 5-7h8c9 0 15-6 15-14C62 16 49 6 32 6z" fill="#fff4e6"/><circle cx="20" cy="30" r="5" fill="#7d5d50"/><circle cx="28" cy="18" r="5" fill="#7d5d50"/><circle cx="42" cy="18" r="5" fill="#7d5d50"/><circle cx="50" cy="30" r="5" fill="#7d5d50"/></svg><span class="lbl2">Themes</span></button>
+    <button class="rbtn" id="bSnack" aria-label="Snack shop"><svg viewBox="0 0 64 64"><path d="M8 26 L14 10 H50 L56 26Z" fill="#fff4e6"/><path d="M8 26h48v4a8 8 0 0 1-16 0 8 8 0 0 1-16 0 8 8 0 0 1-16 0z" fill="#f28c6b"/><rect x="12" y="34" width="40" height="22" rx="3" fill="#fff4e6"/><rect x="26" y="40" width="12" height="16" fill="#7d5d50"/></svg><span class="lbl2">Snacks</span></button>
+    <button class="rbtn" id="bCats" aria-label="Cat shop"><svg viewBox="0 0 64 64"><path d="M12 54 V24 L18 8 L28 20 H36 L46 8 L52 24 V54Z" fill="#fff4e6"/><circle cx="25" cy="34" r="3.5" fill="#7d5d50"/><circle cx="39" cy="34" r="3.5" fill="#7d5d50"/><path d="M28 42 Q32 46 36 42" stroke="#7d5d50" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span class="lbl2">Cats</span><span class="dot hide" id="catsDot">!</span></button>
+  </div>
+  <div class="rcol abs">
+    <button class="rbtn" id="bGift" aria-label="Daily gift"><svg viewBox="0 0 64 64"><rect x="8" y="24" width="48" height="12" rx="2" fill="#fff4e6"/><rect x="12" y="36" width="40" height="22" rx="2" fill="#fff4e6"/><rect x="29" y="24" width="6" height="34" fill="#7d5d50"/><path d="M32 24 C22 8 10 14 18 22 M32 24 C42 8 54 14 46 22" stroke="#fff4e6" stroke-width="5" fill="none" stroke-linecap="round"/></svg><span class="lbl2">Gift</span><span class="dot hide" id="giftDot">1</span></button>
+    <button class="rbtn" id="bSongs" aria-label="Songs"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#fff4e6"/><path d="M28 44V18l14 4" stroke="#7d5d50" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="23" cy="44" rx="7" ry="5.5" fill="#7d5d50"/></svg><span class="lbl2">Songs</span></button>
+    <button class="rbtn" id="bCards" aria-label="Cat cards"><svg viewBox="0 0 64 64"><rect x="14" y="6" width="36" height="52" rx="6" fill="#cfe8ff" stroke="#fff4e6" stroke-width="4"/><circle cx="32" cy="30" r="10" fill="#fff4e6"/><path d="M24 24 L26 16 L31 21 M40 24 L38 16 L33 21" fill="#fff4e6" stroke="#fff4e6" stroke-width="2"/></svg><span class="lbl2">Cards</span></button>
+  </div>
+  <div id="bubble" class="abs">Let's play, meow!</div>
+  <div id="tray" class="abs"></div>
+  <div id="hint" class="abs">HOLD &amp; DRAG<small>Use both thumbs</small></div>
+</div></div>
+
+<style>
+#playUI .stage{pointer-events:none}
+#pbtn{position:absolute;left:24px;top:24px;width:76px;height:76px;border-radius:50%;background:rgba(107,74,62,.6);display:grid;place-items:center;pointer-events:auto}
+#pbtn svg{width:46%}
+</style>
+<div id="playUI" class="layer hide"><div class="stage"><button id="pbtn" aria-label="Pause"><svg viewBox="0 0 64 64"><rect x="12" y="8" width="14" height="48" rx="5" fill="#fff"/><rect x="38" y="8" width="14" height="48" rx="5" fill="#fff"/></svg></button></div></div>
+
+<style>
+.ovl{position:fixed;inset:0;z-index:15}
+.ovl .stage{pointer-events:none}.ovl .stage>*{pointer-events:auto}
+.dark{position:absolute;left:0;right:0;bottom:0;background:rgba(107,74,62,.75)}
+.cloud{position:absolute;left:130px;width:540px;height:440px}
+.cloud svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.cloud .in{position:absolute;inset:56px 50px 84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.stars3{display:flex;gap:16px;align-items:flex-end}
+.stars3 svg{width:84px;height:84px}
+.stars3 svg:nth-child(2){transform:translateY(-22px)}
+.rw{display:flex;gap:44px;font-size:36px}
+.rw div{display:flex;flex-direction:column;align-items:center;line-height:.9}
+.rw img{width:76px;height:76px}
+.msg{font-size:46px}
+.bub{position:absolute;left:150px;width:560px;background:#fffaf3;border:4px solid #8a6a5c;border-radius:50px;padding:22px 30px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.bub::after{content:"";position:absolute;left:40px;bottom:-36px;border:20px solid transparent;border-top:24px solid #8a6a5c;border-left:4px solid #8a6a5c}
+.cd{position:absolute;left:300px;width:200px;height:200px;border-radius:50%;background:#7e6052;color:#fff;font-size:120px;display:grid;place-items:center}
+.cd svg{position:absolute;inset:-8px;width:216px;height:216px;transform:rotate(-90deg)}
+.btnrow{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:44px}
+.ovl .stage>.btnrow{pointer-events:none}.btnrow>*{pointer-events:auto}
+.ovl .stage>.hb{z-index:3}
+.nothx{font-size:50px;color:#fff6ea;opacity:.9}
+.hb{position:absolute;left:90px;width:84px;height:84px;border-radius:50%;border:4px solid #fbe7cc;display:grid;place-items:center}
+.hb svg{width:52%}
+.card1{display:flex;align-items:center;gap:12px;font-size:30px}
+.card1 .cb{width:180px;height:20px;border-radius:10px;background:#e9d8ca;overflow:hidden;border:2px solid #b89a88}
+.card1 .cb i{display:block;height:100%;background:#7ec4ff}
+</style>
+<div id="contUI" class="ovl hide"><div class="stage">
+  <div class="cd" id="cdBox" style="top:210px"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" id="cdRing" stroke-dasharray="289" stroke-dashoffset="0"/></svg><span id="cdN">8</span></div>
+  <div class="bub" id="contBub"><div class="msg">Please don't lose it!</div><div class="rw" id="contRw"></div></div>
+  <div class="dark" id="contDark"></div>
+  <div class="btnrow" id="contBtns"><button class="cbtn y" id="bCont"><svg viewBox="0 0 64 64"><path d="M14 8 L54 32 L14 56Z" fill="#6b4a3e" stroke="#6b4a3e" stroke-width="6" stroke-linejoin="round"/></svg>Continue</button><button class="nothx" id="bNo">No, thanks!</button></div>
+</div></div>
+
+<div id="resUI" class="ovl hide"><div class="stage">
+  <div class="cloud" id="resCloud" style="top:330px"><svg class="bg" viewBox="0 0 500 360"><path d="M110 300 C40 300 20 230 60 200 C10 170 30 90 100 100 C110 40 190 20 230 60 C270 10 360 30 360 90 C440 70 490 140 440 190 C490 240 450 310 380 300 C400 320 420 330 440 335 C400 340 360 325 340 305 C300 340 230 345 190 315 C160 330 120 325 110 300Z" fill="#e9e5e4" stroke="#8a6a5c" stroke-width="4"/></svg>
+    <div class="in"><div class="stars3" id="resStars"></div><div class="rw" id="resRw"></div><div class="card1" id="resCard"></div><div class="msg" id="resMsg"></div></div></div>
+  <div class="dark" id="resDark"></div>
+  <button class="hb" id="bResHome" aria-label="Home"><svg viewBox="0 0 64 64"><path d="M8 30 L32 10 L56 30 M14 26 V54 H26 V40 H38 V54 H50 V26" fill="none" stroke="#fbe7cc" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
+  <div class="btnrow" id="resBtns"><button class="cbtn y" id="bNext"><svg viewBox="0 0 64 64"><path d="M14 8 L54 32 L14 56Z" fill="#6b4a3e" stroke="#6b4a3e" stroke-width="6" stroke-linejoin="round"/></svg>Next song</button><button class="cbtn" id="bReplay"><svg viewBox="0 0 64 64"><path d="M50 32 A18 18 0 1 1 44 18" fill="none" stroke="#6b4a3e" stroke-width="7" stroke-linecap="round"/><path d="M36 6 L50 16 L36 26Z" fill="#6b4a3e" stroke="#6b4a3e" stroke-width="4" stroke-linejoin="round"/></svg>Replay</button><button class="cbtn" id="bMore"><svg viewBox="0 0 64 64"><path d="M28 48V14l18 5" stroke="#6b4a3e" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="21" cy="48" rx="9" ry="7" fill="#6b4a3e"/></svg>More songs</button></div>
+</div></div>
+
+<style>
+.slist{display:flex;flex-direction:column;gap:22px;padding:40px 40px 0}
+.srow{display:flex;align-items:center;gap:22px;background:#fffaf3;border:3px solid #d9c1ae;border-radius:26px;padding:16px 22px;position:relative;text-align:left}
+.srow.sel{border-color:#e0a12f;box-shadow:0 0 0 4px var(--yel)}
+.srow .mini{width:110px;height:110px;border-radius:50%;background:#3a2c28;display:grid;place-items:center;border:6px solid #8b6c60;flex:none}
+.srow .mini span{width:52%;height:52%;border-radius:50%;display:grid;place-items:center;border:3px solid #fff3e6}
+.srow .mini svg{width:62%;height:62%}
+.srow .nm{font-size:40px}
+.srow .ds{display:flex;gap:18px;font-size:22px;color:var(--ink2)}
+.srow .ds b{font-weight:400;display:flex;align-items:center;gap:2px}
+.srow .ds svg{width:24px;height:24px}
+.srow .lk{position:absolute;inset:0;border-radius:24px;background:rgba(253,235,214,.75);display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-right:30px;font-size:34px}
+.srow .lk svg{width:40px;height:40px}
+</style>
+<div id="songsPage" class="page paws-bg hide"><div class="stage">
+  <button class="home" data-home aria-label="Home"><svg viewBox="0 0 64 64"><path d="M8 30 L32 10 L56 30 M14 26 V54 H26 V40 H38 V54 H50 V26" fill="#8a6a5c" stroke="#8a6a5c" stroke-width="5" stroke-linejoin="round"/></svg></button>
+  <div class="sign">Songs</div>
+  <div class="slist" id="slist"></div>
+</div></div>
+
+<style>
+.shopTop{position:relative;height:420px}
+.shopTop canvas{position:absolute;left:0;top:110px;width:800px;height:310px}
+#swapB{position:absolute;left:300px;top:118px;height:62px;padding:0 24px;border-radius:14px;background:#b9efb3;border:3px solid #6fae69;display:flex;align-items:center;gap:10px;font-size:34px;z-index:2}
+#swapB svg{width:36px}
+.tabs{position:fixed;left:var(--ox);bottom:0;width:800px;zoom:var(--k);display:flex;gap:10px;padding:0 40px;z-index:5}
+.tabs button{flex:1;height:110px;border-radius:30px 30px 0 0;background:#fbe7cc;border:3px solid #c9a98f;border-bottom:0;font-size:44px;display:flex;align-items:center;justify-content:center;gap:16px}
+.tabs button.on{background:#6d5248;color:#fff;border-color:#6d5248}
+.tabs svg{width:58px}
+.cgrid{display:block;padding:10px 20px 0;position:relative}
+.cgrid .shelf{grid-column:1/-1;height:34px;margin:-70px 10px 0;background:linear-gradient(#e98b4a,#c9612b);border-radius:6px 6px 2px 2px;box-shadow:0 8px 0 rgba(0,0,0,.12);position:relative;z-index:0}
+.ccell{display:flex;flex-direction:column;align-items:center;position:relative;z-index:1}
+.ccell .nm{font-size:34px;height:44px}
+.ccell .pic{width:190px;height:190px;position:relative}
+.ccell .pic img{width:100%;height:100%}
+.ccell .pic .lockI{position:absolute;left:50%;top:74%;transform:translate(-50%,-50%);width:54px}
+.ccell .fav{position:absolute;right:0;top:0;width:52px;height:52px;display:grid;place-items:center}
+.ccell .fav svg{width:40px}
+.ccell .card{position:absolute;right:6px;bottom:26px;width:40px;height:40px;border-radius:8px;background:rgba(255,255,255,.85);border:2px solid #9ab;font-size:16px;display:grid;place-items:center}
+.ccell .lvl{position:absolute;left:4px;bottom:28px;background:var(--btn);color:#fff;border-radius:12px;padding:0 8px;font-size:20px}
+.act{margin-top:26px;width:200px;height:66px;border-radius:12px;font-size:34px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 5px 0 rgba(0,0,0,.15)}
+.act.use{background:#6d5248;color:#fff}
+.act.sel{background:#fbe7cc;border:3px solid #c9a98f}
+.act.buy{background:#fff4e6;border:3px solid #c9a98f}
+.act.buy.no{opacity:.55}
+.act img{width:40px}
+.act svg{width:40px}
+</style>
+<div id="catsPage" class="page paws-bg hide"><div class="stage">
+  <button class="home" data-home aria-label="Home"><svg viewBox="0 0 64 64"><path d="M8 30 L32 10 L56 30 M14 26 V54 H26 V40 H38 V54 H50 V26" fill="#8a6a5c" stroke="#8a6a5c" stroke-width="5" stroke-linejoin="round"/></svg></button>
+  <div class="abs" style="right:20px;top:40px;display:flex;gap:30px"><div class="pill"><img class="ico" data-ico="fish" alt=""><span data-n="fish">0</span></div><div class="pill"><img class="ico" data-ico="coin" alt=""><span data-n="coins">0</span></div></div>
+  <div class="shopTop"><canvas id="duetCv" width="800" height="310"></canvas><button id="swapB"><svg viewBox="0 0 64 64"><path d="M10 24 A22 22 0 0 1 50 16 M54 40 A22 22 0 0 1 14 48" stroke="#3f8a3a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M50 4 V18 H36 M14 60 V46 H28" stroke="#3f8a3a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Swap</button></div>
+  <div class="cgrid" id="cgrid"></div>
+</div></div>
+<div class="tabs hide" id="catTabs"><button class="on" id="tabAll"><svg viewBox="0 0 64 64"><path d="M10 56 V24 L16 6 L28 18 H36 L48 6 L54 24 V56Z" fill="currentColor"/></svg>All</button><button id="tabFav"><svg viewBox="0 0 64 64"><path d="M14 4 H50 V60 L32 48 L14 60Z" fill="#f28c8c"/><path d="M32 16 l5 10 11 1-8 7 3 11-11-6-11 6 3-11-8-7 11-1z" fill="#ffd257"/></svg>Favorites</button></div>
+
+<style>
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 30px;padding:30px 50px 0}
+.tcell{display:flex;flex-direction:column;align-items:center;gap:14px}
+.tcell .nm{font-size:42px}
+.tcell .pic{width:300px;height:300px;border:8px solid #fff;outline:3px solid #a98774;position:relative;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.tcell .pic img{width:100%;height:100%;display:block}
+.tcell .pic .lockI{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:70px}
+.tcell .act{width:300px;margin-top:4px}
+.tprev{position:relative;height:420px}
+.tprev canvas{position:absolute;left:0;top:100px;width:800px;height:320px}
+</style>
+<div id="themesPage" class="page paws-bg hide"><div class="stage">
+  <button class="home" data-home aria-label="Home"><svg viewBox="0 0 64 64"><path d="M8 30 L32 10 L56 30 M14 26 V54 H26 V40 H38 V54 H50 V26" fill="#8a6a5c" stroke="#8a6a5c" stroke-width="5" stroke-linejoin="round"/></svg></button>
+  <div class="sign" style="width:360px">Theme</div>
+  <div class="tprev"><canvas id="themeCv" width="800" height="320"></canvas></div>
+  <div class="tgrid" id="tgrid"></div>
+  <div class="sign" style="width:400px;margin-top:110px">Art style</div>
+  <div class="tgrid" id="sgrid" style="padding-bottom:40px"></div>
+</div></div>
+
+<div id="snacksPage" class="page paws-bg hide"><div class="stage">
+  <button class="home" data-home aria-label="Home"><svg viewBox="0 0 64 64"><path d="M8 30 L32 10 L56 30 M14 26 V54 H26 V40 H38 V54 H50 V26" fill="#8a6a5c" stroke="#8a6a5c" stroke-width="5" stroke-linejoin="round"/></svg></button>
+  <div class="abs" style="right:20px;top:40px;display:flex;gap:30px"><div class="pill"><img class="ico" data-ico="fish" alt=""><span data-n="fish">0</span></div></div>
+  <div class="sign" style="width:420px">Snack Shop</div>
+  <div class="tgrid" id="fgrid" style="margin-top:40px"></div>
+</div></div>
+
+<style>
+#roomUI .stage>*{position:absolute}
+.hot{width:120px;height:120px;border-radius:50%;border:4px dashed rgba(107,74,62,.0)}
+.hot.on{border-color:#ffd257;background:rgba(255,210,87,.18)}
+.hot .plusB{position:absolute;right:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--green);border:3px solid #fff;color:#fff;font-size:32px;display:grid;place-items:center;line-height:1}
+#rtray{left:0;right:0;bottom:0;height:300px;background:rgba(107,74,62,.85);border-radius:40px 40px 0 0;display:flex;flex-direction:column;padding:18px 30px}
+#rtray .ttl{color:#fff;font-size:40px;text-align:center}
+#ritems{display:flex;gap:22px;justify-content:center;margin-top:12px}
+.ritem{width:160px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.ritem .pic{width:140px;height:130px;border-radius:20px;background:#fff4e6;border:4px solid #e9d3c1;display:grid;place-items:center;overflow:hidden}
+.ritem.cur .pic{border-color:var(--yel);box-shadow:0 0 0 4px var(--yel)}
+.ritem .pic img{width:100%;height:100%}
+.ritem .act{width:150px;height:56px;margin:0;font-size:28px}
+#roomN{right:24px;top:40px;background:rgba(107,74,62,.6);color:#fff;font-size:34px;padding:4px 20px;border-radius:24px}
+</style>
+<div id="roomUI" class="layer hide"><div class="stage">
+  <button class="home" data-home aria-label="Home"><svg viewBox="0 0 64 64"><path d="M8 30 L32 10 L56 30 M14 26 V54 H26 V40 H38 V54 H50 V26" fill="#8a6a5c" stroke="#8a6a5c" stroke-width="5" stroke-linejoin="round"/></svg></button>
+  <div id="roomN">0/20</div>
+  <div id="hots"></div>
+  <div id="rtray"><div class="ttl" id="rttl">Tap a <span style="color:#ffd257">+</span> to decorate</div><div id="ritems"></div></div>
+</div></div>
+
+<div id="mSet" class="modal hide"><div class="panel"><button class="close" data-close aria-label="Close"><svg viewBox="0 0 64 64"><path d="M16 16 L48 48 M48 16 L16 48" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg></button>
+  <div class="ptitle">Settings</div>
+  <label style="width:100%">Music <input type="range" id="vMus" min="0" max="1" step=".05" style="width:100%"></label>
+  <label style="width:100%">Meows <input type="range" id="vMeow" min="0" max="1" step=".05" style="width:100%"></label>
+  <button class="cbtn" id="bReset" style="font-size:30px;height:74px;background:#f3d6d6">Hold to reset everything</button>
+  <div style="font-size:20px;opacity:.7" id="verTxt"></div>
+</div></div>
+
+<div id="mGift" class="modal hide"><div class="panel"><div class="ptitle" id="giftT">Daily gift!</div><div class="rw" id="giftRw"></div><button class="cbtn y" id="bGiftOk" style="width:300px">Yay!</button></div></div>
+
+<div id="mBuy" class="modal hide"><div class="panel"><div class="ptitle" id="buyT">Buy?</div><img id="buyImg" style="width:200px;height:200px" alt=""><div class="act buy" id="buyCost" style="margin:0"></div>
+  <div style="display:flex;gap:40px"><button class="rbtn plain" id="buyNo" style="background:#c9a98f" aria-label="No"><svg viewBox="0 0 64 64"><path d="M16 16 L48 48 M48 16 L16 48" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg></button><button class="rbtn plain" id="buyYes" style="background:#79c872" aria-label="Yes"><svg viewBox="0 0 64 64"><path d="M12 34 L26 48 L52 18" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div></div>
+
+<div id="mCards" class="modal hide"><div class="panel" style="width:min(92vw,640px)"><button class="close" data-close aria-label="Close"><svg viewBox="0 0 64 64"><path d="M16 16 L48 48 M48 16 L16 48" stroke="#fff" stroke-width="9" stroke-linecap="round"/></svg></button><div class="ptitle">Cat cards</div><div style="font-size:24px;text-align:center">Finish songs to fill a card. A full card frees a cat!</div><div id="cardList" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%"></div></div></div>
+
+<div id="mPause" class="modal hide"><div class="panel"><div class="ptitle">Paused</div><button class="cbtn y" id="bResume">Keep going</button><button class="cbtn" id="bRestart">Start over</button><button class="cbtn" id="bQuit">Home</button></div></div>
+
+<div id="toast"></div>
