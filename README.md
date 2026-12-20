@@ -7,8 +7,7 @@ Play it at https://jun4given.github.io/Twin-Paws/
 
 ## Files
 - `index.html` is the whole game. It is built from `src/` by `python3 src/build.py` (run from inside `src/`).
-- `*-meow.mp3` are the meow vocal tracks, one per song.
-- The music tracks load from the Rhythm Cat site on the same GitHub Pages account (`/Rhythm-Cat/songs/<id>-music.mp3`), so that repo must stay live.
+- `*-music.mp3` and `*-meow.mp3` are each song's music and meow vocal tracks. They are copies, so this game does not depend on any other repo.
 - `tools/` holds the scripts that made the charts and meow tracks. Their paths point at the machine they were first run on, so adjust them before reuse.
 
 ## Save data

@@ -389,8 +389,8 @@ const SFX={
   sad(){if(!ac)return;const t=ac.currentTime;[523,466,392,330].forEach((f,i)=>tone('triangle',f,t+i*.16,.1,.3));},
   win(){if(!ac)return;const t=ac.currentTime;[523,659,784,1047,1319].forEach((f,i)=>tone('triangle',f,t+i*.1,.12,.35));}
 };
-// music comes from this game's files or from Rhythm Cat on the same site; meows are this game's own
-const MUS_BASE=['','songs/','/Rhythm-Cat/songs/','/rhythm-cat/songs/'],MEOW_BASE=['','songs/'];
+// all audio files live in this repo, next to index.html
+const MUS_BASE=[''],MEOW_BASE=[''];
 async function getBuf(list,file){for(const b of list){try{const r=await fetch(b+file);if(r.ok)return await ac.decodeAudioData(await r.arrayBuffer());}catch(e){}}throw new Error('missing '+file);}
 async function loadSong(s){if(bufs[s.id])return bufs[s.id];
   const [music,meow]=await Promise.all([getBuf(MUS_BASE,s.id+'-music.mp3'),getBuf(MEOW_BASE,s.id+'-meow.mp3')]);return bufs[s.id]={music,meow};}
